@@ -1,5 +1,14 @@
 const POSTS = [
   {
+    "id": "004",
+    "kind": "devlog",
+    "title": "完成四個自由場所的設定",
+    "date": "2026-12-06",
+    "summary": "",
+    "body": "街角手搖飲店\t\n便利商店\n游泳池\n土地公廟\n自助洗衣店\n ～～增加一張官采澄的聖誕形象圖！",
+    "draft": false
+  },
+  {
     "id": "001",
     "kind": "devlog",
     "title": "DEVLOG #001｜GALGAME 製作計畫的起點",
