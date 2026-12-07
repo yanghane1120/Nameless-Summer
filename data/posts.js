@@ -1,5 +1,14 @@
 const POSTS = [
   {
+    "id": "005",
+    "kind": "devlog",
+    "title": "第一版劇本大約完成一半",
+    "date": "2026-12-07",
+    "summary": "",
+    "body": "第一版劇本大約完成一半，進度有點慢～比寫小說難。",
+    "draft": false
+  },
+  {
     "id": "004",
     "kind": "devlog",
     "title": "完成四個自由場所的設定",
