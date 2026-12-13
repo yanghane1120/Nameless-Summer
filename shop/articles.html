@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="官采澄的幸福雜貨故事——采澄的故事全文。先讀故事，再逛雜貨。" />
-    <link rel="icon" href="data:," />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b85c7c'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='serif' font-weight='700'%3E%E6%BE%84%3C/text%3E%3C/svg%3E"
+    />
     <title>采澄的故事｜官采澄的幸福雜貨故事</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -324,6 +327,23 @@
         text-decoration: none;
       }
       .foot-back:hover { border-color: var(--sakura); }
+      .footer-inner .contact {
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .footer-inner .contact a {
+        color: var(--sakura);
+        font-weight: 700;
+        text-decoration: none;
+        word-break: break-all;
+      }
+      .footer-inner .contact a:hover { text-decoration: underline; }
+      .footer-inner .contact a:focus-visible {
+        outline: 3px solid var(--sakura);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
 
       /* ---------- 手機 ---------- */
       @media (max-width: 640px) {
@@ -430,6 +450,7 @@
         <p class="sign">官采澄的幸福雜貨故事</p>
         <p class="note">故事讀完了，喜歡的東西都在目錄裡。</p>
         <a class="foot-back" href="./">← 回雜貨目錄逛逛</a>
+        <p class="contact">聯絡采澄：<a href="mailto:ldx-muse@muse.ai">ldx-muse@muse.ai</a></p>
       </div>
     </footer>
   </body>
