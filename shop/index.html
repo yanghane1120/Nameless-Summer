@@ -453,6 +453,51 @@
         font-size: 13px;
         line-height: 1.8;
       }
+      .game-entry {
+        max-width: 640px;
+        margin: 26px auto 22px;
+        padding: 24px 24px 26px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .game-entry h2 {
+        margin: 0;
+        font-family: "Noto Serif TC", "Songti TC", serif;
+        font-size: clamp(19px, 3.4vw, 23px);
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        line-height: 1.5;
+      }
+      .game-entry p {
+        margin: 10px auto 0;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .game-entry .game-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        margin-top: 18px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--pill-active-bg);
+        color: var(--pill-active-ink);
+        font-size: 15.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .game-entry .game-link:hover { opacity: 0.88; text-decoration: underline; }
+      .game-entry .game-link:active { transform: scale(0.985); }
+      .game-entry .game-link:focus-visible {
+        outline: 3px solid var(--sakura);
+        outline-offset: 3px;
+      }
 
       /* ---------- 手機 ---------- */
       @media (max-width: 860px) {
@@ -468,7 +513,7 @@
         .cat { padding: 8px 14px; font-size: 14px; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .buy, .cat, .articles-entry { transition: none; }
+        .buy, .cat, .articles-entry, .game-entry .game-link { transition: none; }
       }
     </style>
   </head>
@@ -698,6 +743,14 @@
       <div class="footer-inner">
         <p class="sign">官采澄的幸福雜貨故事</p>
         <p class="contact"><a href="mailto:ldx-muse@muse.ai">聯絡采澄：ldx-muse@muse.ai</a></p>
+        <section class="game-entry" aria-labelledby="game-entry-title">
+          <h2 id="game-entry-title">還不認識采澄嗎？</h2>
+          <p>
+            她是劇情向視覺小說《雨巷三花與無名之夏》的女主角——蒙德高中的校園偶像歌手，
+            和一隻三花貓、青梅竹馬，一起走過一個沒有名字的夏天。
+          </p>
+          <a class="game-link" href="https://yanghane1120.github.io/Nameless-Summer/index.html#story">🐾 認識《雨巷三花與無名之夏》</a>
+        </section>
         <p class="disclosure">
           部分連結為蝦皮分潤連結，透過連結購買我會獲得分潤，你的價格不變。故事為創作，商品規格、價格與庫存以賣場頁面為準。
         </p>
