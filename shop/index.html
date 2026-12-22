@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="官采澄的幸福雜貨故事——賣故事，賣生活感，賣一點幸福感。" />
+    <meta name="description" content="官采澄的幸福日常——日常故事與好物，賣生活感，賣一點幸福感。" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b85c7c'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff7fa' font-family='serif' font-weight='700'%3E%E6%BE%84%3C/text%3E%3C/svg%3E"
     />
-    <title>官采澄的幸福雜貨故事</title>
+    <title>官采澄的幸福日常</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -76,12 +76,17 @@
       button, input { font: inherit; }
 
       /* ---------- 頁首封面 ---------- */
-      .cover { background: #8d8578; aspect-ratio: 2152 / 731; }
+      .cover { position: relative; overflow: hidden; background: linear-gradient(100deg, #f8f1e7 0%, #f3e7d8 55%, #e9dccb 100%); aspect-ratio: 2152 / 731; }
       .cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        position: absolute; top: 0; right: 0;
+        width: min(40%, 560px); height: 100%;
+        object-fit: cover; object-position: center 18%;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+        mask-image: linear-gradient(to right, transparent, #000 22%);
       }
+      .cover-copy { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); max-width: 58%; color: #5b4636; }
+      .cover-title { font-family: "Noto Serif TC", serif; font-size: clamp(28px, 5.2vw, 68px); font-weight: 700; letter-spacing: .04em; line-height: 1.2; }
+      .cover-sub { margin-top: 14px; font-size: clamp(14px, 1.8vw, 22px); letter-spacing: .28em; color: #96765a; }
 
       .intro {
         max-width: 880px;
@@ -506,8 +511,10 @@
         .card .photo { aspect-ratio: 4 / 4.4; }
       }
       @media (max-width: 640px) {
-        .cover { aspect-ratio: 1 / 1; }
-        .cover img { object-position: 88% center; }
+        .cover { aspect-ratio: 4 / 3; }
+        .cover img { width: 52%; object-position: center 15%; }
+        .cover-copy { left: 5%; max-width: 52%; }
+        .cover-sub { letter-spacing: .14em; }
         .intro { padding-top: 30px; }
         .intro h1 { display: block; }
         .cat { padding: 8px 14px; font-size: 14px; }
@@ -520,17 +527,21 @@
   <body>
     <header class="cover">
       <img
-        src="assets/cover.webp"
-        alt="官采澄的幸福雜貨故事封面：薰衣草紫長髮的采澄蹲在午後庭院裡托腮微笑，身旁有一隻三花貓"
-        width="1799"
-        height="611"
+        src="assets/silver-japan-009.webp?v=20261222-rename"
+        alt="官采澄的幸福日常封面：銀白長髮的采澄在雪地舊書店前回眸微笑"
+        width="900"
+        height="1125"
         fetchpriority="high"
       />
+      <div class="cover-copy" aria-hidden="true">
+        <div class="cover-title">官采澄的幸福日常</div>
+        <div class="cover-sub">日常故事與好物</div>
+      </div>
     </header>
 
     <section class="intro">
-      <h1>官采澄的幸福雜貨故事</h1>
-      <p class="subtitle">賣故事<span class="dot">，</span>賣生活感<span class="dot">，</span>賣一點幸福感<span class="dot">。</span></p>
+      <h1>官采澄的幸福日常</h1>
+      <p class="subtitle">日常故事與好物<span class="dot">，</span>賣生活感<span class="dot">，</span>賣一點幸福感<span class="dot">。</span></p>
       <p class="lead">每件東西，都先有一段日子，才有一個連結。慢慢逛，喜歡再帶回家。</p>
       <a class="articles-entry" href="articles.html">📖 讀采澄的故事</a>
     </section>
@@ -538,8 +549,8 @@
 
     <main class="catalog" id="market">
       <div class="market-head">
-        <h2 class="market-title">🐾 幸福雜貨市集</h2>
-        <p class="market-sub">故事裡出現過的東西，都收在這裡。</p>
+        <h2 class="market-title">🐾 日常與好物</h2>
+        <p class="market-sub">日常故事，和故事裡出現過的好物，都收在這裡。</p>
 
         <div class="search">
           <input
@@ -844,7 +855,7 @@
 
     <footer>
       <div class="footer-inner">
-        <p class="sign">官采澄的幸福雜貨故事</p>
+        <p class="sign">官采澄的幸福日常</p>
         <p class="contact"><a href="mailto:ldx-muse@muse.ai">聯絡采澄：ldx-muse@muse.ai</a></p>
         <section class="game-entry" aria-labelledby="game-entry-title">
           <h2 id="game-entry-title">還不認識采澄嗎？</h2>
