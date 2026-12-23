@@ -1,0 +1,32 @@
+name: convert-zhou-jingyi
+on:
+  push:
+    paths:
+      - 'assets/zhou-jingyi/*.png'
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet Pillow
+      - run: |
+          python3 - <<'PY'
+          from PIL import Image
+          import glob, os
+          src = sorted(glob.glob('assets/zhou-jingyi/*.png'))[0]
+          im = Image.open(src).convert('RGB')
+          if im.width > 1200:
+              im = im.resize((1200, round(im.height*1200/im.width)), Image.LANCZOS)
+          im.save('assets/zhou-jingyi/zhou-jingyi-01.webp', 'WEBP', quality=82, method=6)
+          os.remove(src)
+          print(src, im.size, os.path.getsize('assets/zhou-jingyi/zhou-jingyi-01.webp'))
+          PY
+      - run: |
+          rm .github/workflows/convert-zhou-jingyi.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m '周靜儀手札配圖壓縮為 WebP'
+          git push
