@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="采澄音樂">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="0.58" stop-color="#7c5cbf"/>
+      <stop offset="1" stop-color="#ccb6be"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- cat ears -->
+  <path d="M15 25 L19 10 L30 20 Z" fill="#fff7ed"/>
+  <path d="M49 25 L45 10 L34 20 Z" fill="#fff7ed"/>
+  <path d="M19 21 L21 15 L26 20 Z" fill="#f9a8d4"/>
+  <path d="M45 21 L43 15 L38 20 Z" fill="#f9a8d4"/>
+  <!-- cat face -->
+  <ellipse cx="32" cy="36" rx="19" ry="17" fill="#fff7ed"/>
+  <circle cx="25" cy="35" r="2.4" fill="#312e81"/>
+  <circle cx="39" cy="35" r="2.4" fill="#312e81"/>
+  <path d="M29 42 Q32 45 35 42" fill="none" stroke="#312e81" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M13 39 L20 41 M14 45 L20 44 M51 39 L44 41 M50 45 L44 44" stroke="#fff7ed" stroke-width="2" stroke-linecap="round"/>
+  <!-- music note -->
+  <path d="M46 14 V34" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+  <path d="M46 14 Q55 16 56 23 Q51 19 46 20 Z" fill="#fbbf24"/>
+  <ellipse cx="41" cy="36" rx="6" ry="4.5" fill="#fbbf24" transform="rotate(-18 41 36)"/>
+</svg>
