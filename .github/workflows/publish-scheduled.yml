@@ -1,0 +1,63 @@
+name: Publish scheduled content
+
+# GitHub cron is UTC. Taipei is UTC+8 year-round (no DST), so:
+#   Taipei 09:00 -> 01:00 UTC   (HAMAGM, Sat)
+#   Taipei 09:30 -> 01:30 UTC   (Zhou Jingyi, Wed)
+#   Taipei 12:27 -> 04:27 UTC   (grocery shop, Wed/Thu/Sun)
+#   Taipei 18:00 -> 10:00 UTC   (Guan Caicheng diary, daily)
+#   Taipei 20:27 -> 12:27 UTC   (Xiaomi Lumen, Sun)
+#   Taipei 20:30 -> 12:30 UTC   (Gewushi comic, Wed)
+# The job runs every day at each slot; the script publishes every queue
+# item whose publish_at has passed, so a delayed or missed run is caught
+# up at the next slot instead of being lost.
+on:
+  schedule:
+    - cron: "0 1 * * *"
+    - cron: "30 1 * * *"
+    - cron: "27 4 * * *"
+    - cron: "0 10 * * *"
+    - cron: "27 12 * * *"
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate the queue without writing or committing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Publish due queue items
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 .github/scripts/publish_scheduled.py --dry-run
+          else
+            python3 .github/scripts/publish_scheduled.py
+          fi
+
+      - name: Commit and push if anything changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if git diff --quiet; then
+            echo "Nothing due; no commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish scheduled content ($(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M') Taipei)"
+          git push origin HEAD:main
