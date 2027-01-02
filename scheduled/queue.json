@@ -1,13 +1,1 @@
-{
-  "items": [
-    {
-      "id": "dryrun-20270102-1800",
-      "publish_at": "2027-01-02T18:00:00+08:00",
-      "type": "html_insert",
-      "target": "index.html",
-      "marker": "</main>",
-      "position": "before",
-      "html": "<!-- dry-run test 2027-01-02: scheduled queue verification, harmless comment, remove after test -->"
-    }
-  ]
-}
+{"items":[{"id":"dryrun-test-20270102","publish_at":"2027-01-02T14:00:00+08:00","type":"html_insert","target":"shop/index.html","marker":"</main>","position":"before","html":"<!-- dry-run test 2027-01-02 -->"}]}
